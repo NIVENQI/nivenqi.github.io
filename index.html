@@ -892,17 +892,21 @@ function renderTplList() {
   `).join('');
 }
 
-// ============ 微信推送（Server 酱） ============
-// 你拿到 SendKey 后填到这里
-const SERVER_CHAN_KEY = 'SCT484530TULFAGlyTrPBkYjufnXyeCBSG';
+// ============ 微信推送（PushPlus） ============
+const PUSHPLUS_TOKEN = 'b5210583fc3a4d87919263954069ea8e';
 
 async function sendWechatPush(title, desp) {
-  if (!SERVER_CHAN_KEY) return;
+  if (!PUSHPLUS_TOKEN) return;
   try {
-    await fetch(`https://sctapi.ftqq.com/${SERVER_CHAN_KEY}.send`, {
+    await fetch('https://www.pushplus.plus/send', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: `title=${encodeURIComponent(title)}&desp=${encodeURIComponent(desp)}`
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        token: PUSHPLUS_TOKEN,
+        title: title,
+        content: desp.replace(/\n/g, '<br>'),
+        template: 'html'
+      })
     });
   } catch (e) { console.error('推送失败', e); }
 }
