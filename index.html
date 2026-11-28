@@ -666,8 +666,8 @@ function toggleTask(id) {
     } else {
       speak(pick(DONE_PRAISE));
     }
-    sendWechatPush(`✅ 完成：${item.name}`,
-      `孩子完成了 **${item.name}**${timeStr}\n\n` +
+    sendWechatPush(`Setella每日打卡｜✅ 完成：${item.name}`,
+      `Setella 完成了 **${item.name}**${timeStr}\n\n` +
       (item.startedAt ? `开始：${fmtTimeOfDay(item.startedAt)}  \n` : '') +
       `完成：${fmtTimeOfDay(item.finishedAt)}\n\n今日进度：**${doneCount}/${total}**`);
   }
@@ -894,6 +894,8 @@ function renderTplList() {
 
 // ============ 微信推送（PushPlus） ============
 const PUSHPLUS_TOKEN = 'b5210583fc3a4d87919263954069ea8e';
+// 推送目标 topic（群组），所有订阅该 topic 的微信都能收到
+const PUSHPLUS_TOPIC = 'Setella No.1';
 
 async function sendWechatPush(title, desp) {
   if (!PUSHPLUS_TOKEN) return;
@@ -905,7 +907,9 @@ async function sendWechatPush(title, desp) {
         token: PUSHPLUS_TOKEN,
         title: title,
         content: desp.replace(/\n/g, '<br>'),
-        template: 'html'
+        template: 'html',
+        topic: PUSHPLUS_TOPIC,
+        from: 'NIVEN'
       })
     });
   } catch (e) { console.error('推送失败', e); }
